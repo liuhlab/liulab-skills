@@ -24,9 +24,15 @@ Run --plan first, ask before passing --force on any CHANGED file, then run `pixi
 Complete the four-step post-init checklist returned by `init_repo.py`:
 
 1. Clone lab labels with `gh label clone liuhlab/liulab-project-template --force --repo <owner>/<repo>`.
-2. Register immutable `<slug>` in LIMS (`/projects/new/`) before the first publish.
-3. Confirm `LIMS_SITE_URL` and `LIMS_PUBLISH_TOKEN` repository secrets, and leave GitHub Pages
-   disabled on private repositories.
+2. Register the immutable `<slug>` in LIMS (`/projects/new/` or
+   `python manage.py register_project <slug> --name "<title>"` in `liulab-lims`) before the
+   first publish.
+3. Prefer organization-level `LIMS_SITE_URL` and shared publish-only (`仅发布`)
+   `LIMS_PUBLISH_TOKEN` secrets (scoped to private repos) so new `project-*` repos inherit
+   working credentials without per-repo copying. Do not create an empty repo-level secret that
+   shadows an org secret. When setting a secret via CLI (`gh secret set`), verify non-empty
+   single-line input (no embedded newlines) and avoid blank interactive submissions. Leave
+   GitHub Pages disabled on private repositories.
 4. Confirm `pixi run check` passes before opening Stage 1.
 
 ## Stage 1: Wayfinder map, raw-record ingestion, and research

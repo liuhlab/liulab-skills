@@ -71,6 +71,10 @@ Keep `main` source-only. Built HTML (`site/`) and exported PDFs (`site/pdf/`) st
 and never land on `main`. Do not turn on GitHub Pages for a private repo, because GitHub Free
 rejects it.
 
+Set `LIMS_SITE_URL` and a shared publish-only `LIMS_PUBLISH_TOKEN` once as org-level secrets
+for private repos. New project repos then inherit working upload secrets with no per-repo
+copying. Never add an empty repo secret, because it hides the org secret from Actions.
+
 When `main` is clean and `pixi run check` passes, `pixi run deploy` builds the site and any
 configured A4 PDFs, then pushes `gh-pages` with a `Source-Commit` trailer. GitHub Actions runs
 `publish-lims.yml` and uploads the bundle to `<LIMS_SITE_URL>/api/v1/projects/<slug>/releases`
