@@ -75,6 +75,8 @@ Match the `liulab-project-template` layout verbatim:
 
 - Keep `main` source-only: `site/` and `site/pdf/` stay untracked and gitignored.
 - Never enable GitHub Pages on private repos (GitHub Free returns HTTP 422).
+- Prefer org-level `LIMS_SITE_URL` and publish-only (`仅发布`) `LIMS_PUBLISH_TOKEN` secrets
+  scoped to private repos; never add an empty repo-level secret that shadows an org secret.
 - On clean `main`, `pixi run deploy` builds `site/` and configured PDFs, then fast-forward
   pushes `gh-pages` with a `Source-Commit` trailer.
 - `.github/workflows/publish-lims.yml` packages `gh-pages` (excluding `.git`, `.github`,

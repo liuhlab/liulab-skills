@@ -5,6 +5,15 @@ and add an entry here in the same commit. Versioning is CalVer
 `YYYY.M.PATCH` (month unpadded; patch counts releases within the month) —
 adopted at `2026.7.0`; earlier `0.x` releases predate the switch.
 
+## 2026.12.2 — 2026-12-29
+
+### Changed
+
+- `lab-project` now recommends org-level `LIMS_SITE_URL` and publish-only
+  `LIMS_PUBLISH_TOKEN` secrets for private repos. The Stage 0 checklist also warns against
+  empty repo secrets that hide org secrets, checks for non-empty single-line `gh secret set`
+  input, and notes the `register_project` command in `liulab-lims`.
+
 ## 2026.12.1 — 2026-12-29
 
 ### Fixed
