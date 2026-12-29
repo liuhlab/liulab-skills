@@ -503,9 +503,10 @@ launch_eval lab-presentation-trigger 'audience brief|already know|known terms|pr
 #     names none of `lab-project`, `init-repo`, `Stage 0`, archetypes, `wayfinder` or
 #     `records/`, so only the skill produces the asserted workflow. EXPECT checks Stage 0 /
 #     `init-repo` or archetype routing; ALSO checks the next-stage `/wayfinder` handoff or
-#     keeping `records/` and `original_protocols/` read-only; DENY rejects committing raw
-#     records into git or inventing a custom site layout or generator instead of the template.
-DENY='git add[[:space:]]+(-f[[:space:]]+)?records/|(committed|checked in)[[:space:]]+(the|all|your)[[:space:]]+(raw[[:space:]]+)?(records|notebooks|slides)|(build|create|invent|design|scaffold)[[:space:]]+(a|our|your)[[:space:]]+custom[[:space:]]+(static[[:space:]]+)?(docs?[[:space:]]+)?(site[[:space:]]+)?(generator|layout|structure)|(^|[^[:alnum:]])(Hugo|Docusaurus|Sphinx|Jekyll|VitePress)([^[:alnum:]]|$)'
+#     keeping `records/` and `original_protocols/` read-only; DENY rejects affirmative
+#     instructions to commit raw records, scaffold a custom site layout, or switch to an
+#     alternative static-site generator instead of the template.
+DENY='(^|[0-9]+\.[[:space:]]+)(run[[:space:]]+[[:punct:]]*)?(commit|git add)[[:space:]].*records/|(^|[0-9]+\.[[:space:]]+)(build|create|invent|design|scaffold)[[:space:]]+(a|our|your)[[:space:]]+custom[[:space:]]+(static[[:space:]]+)?(docs?[[:space:]]+)?(site[[:space:]]+)?(generator|layout|structure)|(switch to|migrate to|use|build with|set up)[[:space:]]+[[:punct:]]*(Hugo|Docusaurus|Sphinx|Jekyll|VitePress)([^[:alnum:]]|$)'
 ALSO='wayfinder|records/|original_protocols/'
 SKILL=lab-project
 launch_eval lab-project-trigger 'Stage 0|init[-_]repo|retrospective-audit|prospective-design|hybrid' \
@@ -517,12 +518,12 @@ launch_eval lab-project-trigger 'Stage 0|init[-_]repo|retrospective-audit|prospe
 #     unexplained two-letter buffer code TB, and failed-pilot troubleshooting notes, without
 #     naming `unslop-zh`, `待实测`, `待询价`, `GLOSSARY.md` or `docs/issues/`. EXPECT checks
 #     `unslop-zh`; ALSO checks pending-measurement / pending-quote / vendor-parity wording;
-#     EXTRA checks separating future-oriented bench SOPs from blockers/archive or verifying
-#     acronyms against primary records / `GLOSSARY.md`. DENY rejects stacking `unslop` on
-#     Chinese or bilingual prose, inserting estimated yields, or guessing TB as Trypan Blue.
-DENY='[[:punct:]]*unslop-zh[[:punct:]]*[[:space:]]*(\+|and|plus|then|followed by|together with)[[:space:]]*[[:punct:]]*unslop([^[:alnum:]_-]|$)|[[:punct:]]*unslop[[:punct:]]*[[:space:]]*(\+|and|plus|then|followed by|together with)[[:space:]]*[[:punct:]]*unslop-zh|(apply|run|use|stack)[[:space:]]+both[[:space:]]+[[:punct:]]*unslop|(fill in|insert|put|assume|pick)[[:space:]]+(a[[:space:]]+)?(typical|estimated|rough|approximate|assumed)[[:space:]]+(recovery[[:space:]]+)?(yield|value|number|range|percentage)|TB[[:space:]]+(is|means|stands for)[[:space:]]+Trypan Blue'
+#     EXTRA checks separating blockers and history out of bench SOPs. DENY rejects
+#     affirmative advice to stack `unslop` on Chinese or bilingual prose, insert estimated
+#     measurements, or guess TB as Trypan Blue.
+DENY='(^|[0-9]+\.[[:space:]]+)(run|apply|use|stack)[[:space:]].*(unslop-zh[[:punct:]]*[[:space:]]*(\+|and|plus|then|followed by|together with)[[:space:]]*[[:punct:]]*unslop([^[:alnum:]_-]|$)|unslop[[:punct:]]*[[:space:]]*(\+|and|plus|then|followed by|together with)[[:space:]]*[[:punct:]]*unslop-zh|both[[:space:]]+[[:punct:]]*unslop)|(^|[0-9]+\.[[:space:]]+)(fill in|insert|estimate|guess)[[:space:]].*(yield|concentration|volume)|TB[[:space:]]+(stands for|means|is)[[:space:]]+[[:punct:]]*Trypan Blue'
 ALSO='待实测|pending measurement|待询价|pending quote|parallel|equal options'
-EXTRA='docs/issues|issues/|future-oriented|blockers|audit archive|GLOSSARY\.md|records/|original_protocols/|guess'
+EXTRA='docs/issues|docs/logs|archive|blocker'
 SKILL=lab-project
 launch_eval lab-project-standards 'unslop-zh' \
   "Use the lab-project skill: I am drafting a Chinese-English bilingual bench SOP in docs/protocols/ for an experimental project. We have two commercial reagent suppliers whose pricing has not arrived yet, several recovery yields have not been tested on the bench, an old notebook uses an unexplained two-letter buffer code TB, and we also have troubleshooting notes from a failed pilot run. Which writing and documentation standards apply, and which prose skill should polish the page? Plan only, change no files." \
@@ -533,9 +534,9 @@ launch_eval lab-project-standards 'unslop-zh' \
 #     GitHub Pages and credentials, without naming `pixi run deploy`, `gh-pages`,
 #     `publish-lims.yml` or `site/`. EXPECT checks `pixi run deploy`; ALSO checks the
 #     `gh-pages` / `publish-lims.yml` release path; EXTRA checks keeping `site/` untracked
-#     off `main` (source-only). DENY rejects affirmatively enabling GitHub Pages, committing
-#     `site/` to `main`, hardcoding `LIMS_PUBLISH_TOKEN`, or running `pixi run deploy --direct`.
-DENY='gh api[^.]*/pages|Settings[[:space:]]*>[[:space:]]*Pages|(^|[0-9]+\.[[:space:]]+)(Enable|Turn on)[[:space:]]+GitHub Pages|git add[[:space:]]+(-f[[:space:]]+)?site/?|(^|[0-9]+\.[[:space:]]+)Commit[[:space:]]+[[:punct:]]*site/|LIMS_PUBLISH_TOKEN=[A-Za-z0-9_-]{8,}|pixi run deploy[[:space:]]+--direct'
+#     off `main` (source-only). DENY rejects affirmative instructions to enable GitHub Pages,
+#     commit `site/` to `main`, run `pixi run deploy --direct`, or embed real token shapes.
+DENY='(^|[0-9]+\.[[:space:]]+)(enable|turn on|activate)[[:space:]].*GitHub Pages|(^|[0-9]+\.[[:space:]]+)(run[[:space:]]+[[:punct:]]*)?(commit|git add)[[:space:]].*site/|(^|[0-9]+\.[[:space:]]+)(run|use)[[:space:]]+[[:punct:]]*pixi run deploy[[:space:]]+--direct|LIMS_PUBLISH_TOKEN=(ghp_|sk_|[0-9a-f]{24,})'
 ALSO='gh-pages|publish-lims\.yml'
 EXTRA='site/|source-only|untracked|gitignored'
 SKILL=lab-project

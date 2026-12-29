@@ -74,5 +74,7 @@ rejects it.
 When `main` is clean and `pixi run check` passes, `pixi run deploy` builds the site and any
 configured A4 PDFs, then pushes `gh-pages` with a `Source-Commit` trailer. GitHub Actions runs
 `publish-lims.yml` and uploads the bundle to `<LIMS_SITE_URL>/api/v1/projects/<slug>/releases`
-using `LIMS_PUBLISH_TOKEN`. Pass `--direct` only if you want to skip Actions and upload from
-your own machine, so one deploy never uploads twice.
+using `LIMS_PUBLISH_TOKEN`. Omit `--direct` in normal deploys so a run does not upload twice:
+`scripts/deploy_gh_pages.py` always pushes `gh-pages` first, and `--direct` adds a local upload
+on top. Use `--direct` only when Actions is disabled or a no-op. To upload from your machine
+without pushing `gh-pages` or triggering Actions, run `python3 scripts/publish_lims.py --source site`.

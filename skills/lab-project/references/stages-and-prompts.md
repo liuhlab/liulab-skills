@@ -77,7 +77,7 @@ Save lasting research reports under `docs/research/<topic>.md` on `main` with
 reports cited by project docs only on throwaway `research/*` branches, because branch deletion
 breaks provenance links. Seed initial domain terms in `GLOSSARY.md` via `domain-modeling`.
 
-## Stage 2: Wave-based HITL grilling
+## Stage 2: Wave-based human-in-the-loop grilling
 
 ### Stage 2 prompt template
 
@@ -85,7 +85,7 @@ breaks provenance links. Seed initial domain terms in `GLOSSARY.md` via `domain-
 /wayfinder <map-issue> grill in waves.
 Synthesize Stage 1 research first and rule out false alarms before asking me.
 Group unsettled decisions into 2 to 3 waves (validation bar, SOP notation, QC and scale-up,
-five-tab site IA) using grilling and domain-modeling.
+five-tab site information architecture) using grilling and domain-modeling.
 ```
 
 Close each `wayfinder:grilling` ticket with concrete resolution comments, record canonical
@@ -146,7 +146,10 @@ subagents via hq-mode close-the-session.
 - **Clean-tree and branch guards**: `scripts/deploy_gh_pages.py` refuses dirty trees and
   non-`main` branches unless `--allow-dirty` or `--allow-branch` is passed explicitly, and
   skips commits when the built site diff is empty.
-- **Prevent double-upload**: GitHub Actions handles LIMS upload on `gh-pages` pushes using
-  `LIMS_SITE_URL` and `LIMS_PUBLISH_TOKEN` secrets. Pass `--direct` only when deliberately
-  bypassing Actions; partial credentials (only one variable set) fail with exit code 1.
-- **Never enable GitHub Pages** on private repositories (GitHub Free returns HTTP 422).
+- **Avoid double-uploads and handle local uploads**: follow `SKILL.md` for the private-repo
+  publishing invariants. Omit `--direct` during normal deploys because
+  `scripts/deploy_gh_pages.py` always pushes `gh-pages` first (triggering `publish-lims.yml`),
+  and `--direct` adds a local upload on top. Pass `--direct` only when Actions is disabled or a
+  no-op; to upload locally without pushing `gh-pages` or triggering Actions, run
+  `python3 scripts/publish_lims.py --source site` directly. Partial credentials (only one of
+  `LIMS_SITE_URL` or `LIMS_PUBLISH_TOKEN` set) fail with exit code 1.

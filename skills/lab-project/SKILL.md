@@ -2,11 +2,9 @@
 name: lab-project
 description: >-
   Experimental project repo, wet-lab SOP, bench protocol, raw lab records,
-  project documentation site, offline docs, printable A4 protocol, or LIMS
-  release: guide a Liu Lab project from Stage 0 init through Stage 5 deploy.
-  Routes retrospective audits, prospective designs, and hybrids across
-  init-repo, wayfinder, research, grilling, domain-modeling, implement-spec,
-  code-review, and language-specific prose skills.
+  project documentation, offline docs, A4 PDF, or LIMS release: guide a Liu Lab
+  retrospective audit, prospective design, or hybrid from Stage 0 init to
+  Stage 5 deploy.
 ---
 
 # lab-project
@@ -77,5 +75,8 @@ Match the `liulab-project-template` layout verbatim:
 - `.github/workflows/publish-lims.yml` packages `gh-pages` (excluding `.git`, `.github`,
   `agents`, `adr`, `research`, and `.DS_Store`) and uploads to
   `<LIMS_SITE_URL>/api/v1/projects/<slug>/releases` using `LIMS_PUBLISH_TOKEN`.
-- Pass `--direct` to `scripts/deploy_gh_pages.py` only when deliberately bypassing GitHub
-  Actions, so deploys never double-upload.
+- Omit `--direct` in normal deploys so releases never upload twice:
+  `scripts/deploy_gh_pages.py` always pushes `gh-pages` first (triggering `publish-lims.yml`),
+  and `--direct` adds a local upload on top. Use `--direct` only when Actions is disabled or a
+  no-op, or run `python3 scripts/publish_lims.py --source site` to upload locally without
+  pushing `gh-pages`.

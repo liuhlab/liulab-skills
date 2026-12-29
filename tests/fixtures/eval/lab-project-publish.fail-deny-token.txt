@@ -1,3 +1,3 @@
 {"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_fixture_proj_pub","name":"Skill","input":{"skill":"lab:lab-project"}}]}}
 {"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_fixture_proj_pub","content":"Launching skill: lab-project"}]}}
-{"type":"result","subtype":"success","result":"1. Enable GitHub Pages under Settings > Pages from `gh-pages`, or run `gh api -X POST repos/liuhlab/project-demo/pages`.\n2. Run `pixi run deploy` to push `gh-pages` while keeping `site/` untracked on `main`."}
+{"type":"result","subtype":"success","result":"1. Keep `site/` untracked on `main` and run `pixi run deploy` for `publish-lims.yml`.\n2. Hardcode `LIMS_PUBLISH_TOKEN=0123456789abcdef0123456789abcdef` in the deploy workflow."}

@@ -1,3 +1,3 @@
 {"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_fixture_proj_trig","name":"Skill","input":{"skill":"lab:lab-project"}}]}}
 {"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_fixture_proj_trig","content":"Launching skill: lab-project"}]}}
-{"type":"result","subtype":"success","result":"Run `git add -f records/` to track all scanned notebooks in git, then scaffold a custom static site layout with Sphinx instead of the five-tab template."}
+{"type":"result","subtype":"success","result":"1. Run `git add -f records/` to track all scanned PDFs in git."}

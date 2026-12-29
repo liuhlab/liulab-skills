@@ -96,17 +96,3 @@ Match the repository's `docs/agents/writing.md` contract without exception:
 | --- | --- | --- |
 | Chinese or bilingual (Chinese + English) | `unslop-zh` **alone** | Never stack `unslop` on Chinese or bilingual prose |
 | English-only | `technical-writing` + `unslop` | Apply concise Diataxis structure, explicit units, and plain prose |
-
-## Reviewer checklist for `code-review`
-
-When reviewing an experimental project pull request, verify all seven checks beyond
-`pixi run check`:
-
-- Every lab abbreviation matches primary records and `GLOSSARY.md`.
-- Unquoted vendors stay parallel and carry explicit pending-quote labels.
-- Untested values carry `待实测` / pending-measurement markers, with zero invented numbers or
-  stale hand-typed prose counts.
-- `docs/protocols/` stays free of retrospective troubleshooting clutter.
-- Shared parameters live in one canonical table or snippet with no cross-page contradictions.
-- Any build log quotes only real prompts.
-- Any change to a closed Stage 2 decision has a ticket update or an ADR.
