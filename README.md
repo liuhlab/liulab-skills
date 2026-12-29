@@ -51,6 +51,12 @@ Current skills:
   short list of numbered rules: phrases in the body, a title that states the
   conclusion, text large enough for the room, and colour only where it
   means something.
+- **`lab-project`** — loads when you start an experimental project repo,
+  organize raw lab records, write bench SOPs, build an offline project site,
+  export printable A4 protocols or publish to LIMS. It guides projects from
+  `liulab-project-template` Stage 0 init through Stage 5 deploy, keeps raw
+  records read-only, routes Chinese or bilingual docs to `unslop-zh` alone,
+  and enforces wet-lab documentation standards.
 
 - **`unslop-zh`** — Chinese writing, strict translation and polishing. It loads
   when the deliverable contains Chinese, including mixed and bilingual documents.

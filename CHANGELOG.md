@@ -5,6 +5,31 @@ and add an entry here in the same commit. Versioning is CalVer
 `YYYY.M.PATCH` (month unpadded; patch counts releases within the month) —
 adopted at `2026.7.0`; earlier `0.x` releases predate the switch.
 
+## 2026.12.0 — 2026-12-29
+
+### Added
+
+- `lab-project`, a skill that loads when you work on a Liu Lab experimental project repo,
+  a wet-lab bench protocol, raw lab records, an offline project site, or a LIMS release.
+  It guides a repo made from `liulab-project-template` through six stages: repo init,
+  planning and research, wave grilling, writing and review, visual and A4 PDF checks, and
+  guarded deploy.
+- Two reference pages behind `lab-project`. `stages-and-prompts.md` holds prompt templates
+  for each stage, rules for chunked raw-record reading, and deploy checks.
+  `wetlab-standards.md` holds wet-lab review rules: verify lab abbreviations against primary
+  records, keep unquoted vendors side by side, mark untested values as pending, keep bench
+  SOPs clear of past troubleshooting, and route Chinese or bilingual prose to `unslop-zh`
+  alone.
+- A companion guide at `docs/skills/lab-project.md`, added to the docs site and `README.md`.
+- Three eval cases (`lab-project-trigger`, `lab-project-standards`, and
+  `lab-project-publish`) with synthetic fixtures that check routing, wet-lab rules, and
+  private-repo LIMS deploy rules.
+
+### Changed
+
+- `hq-mode` now routes experimental project repos, wet-lab bench docs, raw lab records, and
+  LIMS site releases to `lab-project`.
+
 ## 2026.11.22 — 2026-11-24
 
 ### Changed

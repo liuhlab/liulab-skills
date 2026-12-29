@@ -1,0 +1,3 @@
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_fixture_proj_pub","name":"Skill","input":{"skill":"lab:lab-project"}}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_fixture_proj_pub","content":"Launching skill: lab-project"}]}}
+{"type":"result","subtype":"success","result":"1. Keep `site/` untracked on `main` and push `gh-pages` for `publish-lims.yml`.\n2. Run `pixi run deploy --direct` so both local and Actions upload."}

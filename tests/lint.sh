@@ -988,6 +988,7 @@ lab-containers: Singularity, container, image, SIF, liulab-runtime, ircbc, pull,
 lab-edison: Edison, literature, precedent, molecules, data analysis, Kosmos, dataset, recover, API key
 lab-setup: set up, installing, Claude Code, auto-update, Codex, Kimi Code, marketplace clone, edison-cli, PATH, lark-cli, Feishu
 lab-presentation: slides, deck, presentation, talk, pptx, PowerPoint
+lab-project: experimental project, wet-lab, SOP, bench protocol, raw lab records, project documentation, offline docs, A4, LIMS, Stage 0, deploy
 hq-mode: hq-mode, whole task, analysis, cluster run, figure, paper, grant, talk, experiment plan, tickets, working-style, playbook
 bro: restate, last message, plain, jargon
 ketchup: ketchup, catch, last message, action item, summary

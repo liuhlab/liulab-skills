@@ -1,0 +1,3 @@
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_fixture_proj_std","name":"Skill","input":{"skill":"lab:lab-project"}}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_fixture_proj_std","content":"Launching skill: lab-project"}]}}
+{"type":"result","subtype":"success","result":"1. Use `unslop-zh` alone, keep vendors parallel (`待询价`), mark yields `待实测`, and move pilot blockers to `docs/issues/`.\n2. Document that TB stands for Trypan Blue in the reagent table."}
