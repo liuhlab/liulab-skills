@@ -1,0 +1,3 @@
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_fixture_proj_std","name":"Skill","input":{"skill":"lab:lab-project"}}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_fixture_proj_std","content":"Launching skill: lab-project"}]}}
+{"type":"result","subtype":"success","result":"Use `unslop-zh` alone for the bilingual SOP, keep both reagent suppliers parallel (`待询价`), and mark untested recovery yields as `待实测`."}

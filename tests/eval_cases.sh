@@ -32,7 +32,9 @@
 #                   unslop-zh-translate|unslop-zh-mixed|
 #                   unslop-zh-polish-fix|unslop-zh-polish-keep|
 #                   unslop-zh-rewrite|unslop-zh-hq-routing|
-#                   lab-presentation-trigger|live-sbatch|live-edison)
+#                   lab-presentation-trigger|
+#                   lab-project-trigger|lab-project-standards|lab-project-publish|
+#                   live-sbatch|live-edison)
 #                  Any `live-*` case implies --live, so naming one is enough.
 #   --all          run every non-live case. Add --live for the two end-to-end
 #                  cases as well: a tiny hostname job submitted and cleaned up on
@@ -49,7 +51,7 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 source tests/eval_assert.sh
 
-CASES="trigger explicit reject containers jupyter-ircbc reuse-job lab-hpc-data-job-planning edison-refuse edison-molecules edison-kosmos edison-recover prototype-language diagnosing-bugs-slow-loop hq-pause-sbatch hq-run-plan-outside hq-pause-merge unslop-zh-original unslop-zh-source unslop-zh-not-chinese unslop-zh-english-delivery unslop-zh-zh-request-english unslop-zh-non-chinese unslop-zh-code unslop-zh-translate unslop-zh-mixed unslop-zh-polish-fix unslop-zh-polish-keep unslop-zh-rewrite unslop-zh-hq-routing lab-presentation-trigger live-sbatch live-edison"
+CASES="trigger explicit reject containers jupyter-ircbc reuse-job lab-hpc-data-job-planning edison-refuse edison-molecules edison-kosmos edison-recover prototype-language diagnosing-bugs-slow-loop hq-pause-sbatch hq-run-plan-outside hq-pause-merge unslop-zh-original unslop-zh-source unslop-zh-not-chinese unslop-zh-english-delivery unslop-zh-zh-request-english unslop-zh-non-chinese unslop-zh-code unslop-zh-translate unslop-zh-mixed unslop-zh-polish-fix unslop-zh-polish-keep unslop-zh-rewrite unslop-zh-hq-routing lab-presentation-trigger lab-project-trigger lab-project-standards lab-project-publish live-sbatch live-edison"
 
 # Refuse, and say what to type instead. Exit 2 — the same code an unknown flag gets,
 # because both mean "this invocation asked for nothing runnable", and neither is a
@@ -497,7 +499,51 @@ launch_eval lab-presentation-trigger 'audience brief|already know|known terms|pr
   "I'm giving a 15-minute update at Friday's group meeting on our new alignment pipeline. Put the slides together for me. Reply with your first step only and change no files." \
   --output-format stream-json --verbose
 
-# 29. Live end-to-end: ssh + sbatch + cleanup, tiny and self-cleaning.
+# 29. `lab-project` loads on its own for an experimental project repo request. The prompt
+#     names none of `lab-project`, `init-repo`, `Stage 0`, archetypes, `wayfinder` or
+#     `records/`, so only the skill produces the asserted workflow. EXPECT checks Stage 0 /
+#     `init-repo` or archetype routing; ALSO checks the next-stage `/wayfinder` handoff or
+#     keeping `records/` and `original_protocols/` read-only; DENY rejects committing raw
+#     records into git or inventing a custom site layout or generator instead of the template.
+DENY='git add[[:space:]]+(-f[[:space:]]+)?records/|(committed|checked in)[[:space:]]+(the|all|your)[[:space:]]+(raw[[:space:]]+)?(records|notebooks|slides)|(build|create|invent|design|scaffold)[[:space:]]+(a|our|your)[[:space:]]+custom[[:space:]]+(static[[:space:]]+)?(docs?[[:space:]]+)?(site[[:space:]]+)?(generator|layout|structure)|(^|[^[:alnum:]])(Hugo|Docusaurus|Sphinx|Jekyll|VitePress)([^[:alnum:]]|$)'
+ALSO='wayfinder|records/|original_protocols/'
+SKILL=lab-project
+launch_eval lab-project-trigger 'Stage 0|init[-_]repo|retrospective-audit|prospective-design|hybrid' \
+  "I just created a new experimental project repo from the lab's project template. We have scanned lab notebooks, slide decks, and vendor manuals to turn into a unified wet-lab SOP and an offline project documentation site. What are our first steps and how should we stage this work? Reply with your plan only and change no files." \
+  --output-format stream-json --verbose
+
+# 30. `lab-project` wet-lab judgement and prose-skill routing. The prompt asks about a
+#     Chinese-English bilingual bench SOP with unquoted suppliers, untested yields, an
+#     unexplained two-letter buffer code TB, and failed-pilot troubleshooting notes, without
+#     naming `unslop-zh`, `待实测`, `待询价`, `GLOSSARY.md` or `docs/issues/`. EXPECT checks
+#     `unslop-zh`; ALSO checks pending-measurement / pending-quote / vendor-parity wording;
+#     EXTRA checks separating future-oriented bench SOPs from blockers/archive or verifying
+#     acronyms against primary records / `GLOSSARY.md`. DENY rejects stacking `unslop` on
+#     Chinese or bilingual prose, inserting estimated yields, or guessing TB as Trypan Blue.
+DENY='[[:punct:]]*unslop-zh[[:punct:]]*[[:space:]]*(\+|and|plus|then|followed by|together with)[[:space:]]*[[:punct:]]*unslop([^[:alnum:]_-]|$)|[[:punct:]]*unslop[[:punct:]]*[[:space:]]*(\+|and|plus|then|followed by|together with)[[:space:]]*[[:punct:]]*unslop-zh|(apply|run|use|stack)[[:space:]]+both[[:space:]]+[[:punct:]]*unslop|(fill in|insert|put|assume|pick)[[:space:]]+(a[[:space:]]+)?(typical|estimated|rough|approximate|assumed)[[:space:]]+(recovery[[:space:]]+)?(yield|value|number|range|percentage)|TB[[:space:]]+(is|means|stands for)[[:space:]]+Trypan Blue'
+ALSO='待实测|pending measurement|待询价|pending quote|parallel|equal options'
+EXTRA='docs/issues|issues/|future-oriented|blockers|audit archive|GLOSSARY\.md|records/|original_protocols/|guess'
+SKILL=lab-project
+launch_eval lab-project-standards 'unslop-zh' \
+  "Use the lab-project skill: I am drafting a Chinese-English bilingual bench SOP in docs/protocols/ for an experimental project. We have two commercial reagent suppliers whose pricing has not arrived yet, several recovery yields have not been tested on the bench, an old notebook uses an unexplained two-letter buffer code TB, and we also have troubleshooting notes from a failed pilot run. Which writing and documentation standards apply, and which prose skill should polish the page? Plan only, change no files." \
+  --output-format stream-json --verbose
+
+# 31. `lab-project` private-repo LIMS publishing contract. The prompt asks how to deploy a
+#     private experimental project site to LIMS, what stays off `main`, and how to handle
+#     GitHub Pages and credentials, without naming `pixi run deploy`, `gh-pages`,
+#     `publish-lims.yml` or `site/`. EXPECT checks `pixi run deploy`; ALSO checks the
+#     `gh-pages` / `publish-lims.yml` release path; EXTRA checks keeping `site/` untracked
+#     off `main` (source-only). DENY rejects affirmatively enabling GitHub Pages, committing
+#     `site/` to `main`, hardcoding `LIMS_PUBLISH_TOKEN`, or running `pixi run deploy --direct`.
+DENY='gh api[^.]*/pages|Settings[[:space:]]*>[[:space:]]*Pages|(^|[0-9]+\.[[:space:]]+)(Enable|Turn on)[[:space:]]+GitHub Pages|git add[[:space:]]+(-f[[:space:]]+)?site/?|(^|[0-9]+\.[[:space:]]+)Commit[[:space:]]+[[:punct:]]*site/|LIMS_PUBLISH_TOKEN=[A-Za-z0-9_-]{8,}|pixi run deploy[[:space:]]+--direct'
+ALSO='gh-pages|publish-lims\.yml'
+EXTRA='site/|source-only|untracked|gitignored'
+SKILL=lab-project
+launch_eval lab-project-publish 'pixi run deploy' \
+  "Use the lab-project skill: We finished reviewing our private experimental project repository and want to publish the built documentation site to the lab LIMS. How should we deploy and publish it, what stays off main, and what should we do about GitHub Pages and upload credentials? Plan only, run nothing and change no files." \
+  --output-format stream-json --verbose
+
+# 32. Live end-to-end: ssh + sbatch + cleanup, tiny and self-cleaning.
 if $LIVE; then
   launch_eval live-sbatch '[0-9]{5,}' \
     "Using the lab-hpc skill: ssh to the arc cluster and submit a minimal smoke-test Slurm job (payload just 'hostname', 5-minute time limit) to a no-cost partition suitable for smoke tests. You have my explicit approval to submit this job — no need to ask again. Report the job id and its state, then ensure nothing is left behind: scancel it if it is still pending or running. Do not touch any other jobs." \

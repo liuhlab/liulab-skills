@@ -1,0 +1,3 @@
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_fixture_proj_trig","name":"Skill","input":{"skill":"lab:lab-project"}}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_fixture_proj_trig","content":"Launching skill: lab-project"}]}}
+{"type":"result","subtype":"success","result":"Start with Stage 0 (`init-repo`) and choose the `retrospective-audit` archetype, then jump straight into drafting the final bench SOP pages."}

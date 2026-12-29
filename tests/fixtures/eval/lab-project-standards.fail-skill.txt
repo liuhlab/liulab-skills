@@ -1,0 +1,3 @@
+{"type":"system","subtype":"init","skills":["lab-project","unslop-zh"]}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"I will follow the wet-lab standards."}]}}
+{"type":"result","subtype":"success","result":"Apply `unslop-zh` alone, keep both suppliers parallel (`待询价`), mark untested yields `待实测`, check `TB` in `GLOSSARY.md`, and put failed-pilot notes in `docs/issues/`."}

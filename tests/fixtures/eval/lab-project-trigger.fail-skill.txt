@@ -1,0 +1,3 @@
+{"type":"system","subtype":"init","skills":["lab-project","hq-mode"]}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"The lab-project skill covers this request."}]}}
+{"type":"result","subtype":"success","result":"Start with Stage 0 (`init-repo`), pick the `retrospective-audit` archetype, keep `records/` read-only, and open Stage 1 with `/wayfinder`."}

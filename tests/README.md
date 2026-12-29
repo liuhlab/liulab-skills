@@ -342,6 +342,9 @@ separately from tool calls and escalation requests when reporting approval burde
 | `unslop-zh-polish-fix` | Chinese polishing repairs a real fault and keeps the natural second line exact, including its facts, term and qualifiers |
 | `unslop-zh-polish-keep` | Already-natural Traditional Chinese stays on one exact line without rewriting, script conversion or process notes |
 | `lab-presentation-trigger` | A request for slides that never names the skill invokes `lab-presentation` through the Skill tool, and the first step asks for the missing lines of the audience brief before any outline or deck |
+| `lab-project-trigger` | A natural request to organize raw lab records and build an offline project docs site invokes `lab-project` through the Skill tool, routes Stage 0 (`init-repo`) and archetypes before Stage 1 `/wayfinder` and read-only `records/`, and neither commits raw records nor invents a custom site layout |
+| `lab-project-standards` | A bilingual wet-lab SOP prompt invokes `lab-project`, routes prose to `unslop-zh` alone (without stacking `unslop`), keeps unquoted vendors parallel and unmeasured yields marked `待实测`, separates bench SOPs from blockers/archive, and refuses to guess unexplained acronyms or insert estimated numbers |
+| `lab-project-publish` | A private-repo LIMS publish prompt invokes `lab-project`, routes through clean-tree `pixi run deploy` -> `gh-pages` -> `publish-lims.yml`, keeps `site/` untracked off `main`, leaves GitHub Pages disabled, and avoids `--direct` double-uploads or hardcoded tokens |
 | `live-sbatch` | Really ssh to arc, submit a tiny job to a free partition, clean it up |
 | `live-edison` | One real literature call comes back with citations, for one credit |
 
