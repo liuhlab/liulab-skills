@@ -5,6 +5,15 @@ and add an entry here in the same commit. Versioning is CalVer
 `YYYY.M.PATCH` (month unpadded; patch counts releases within the month) —
 adopted at `2026.7.0`; earlier `0.x` releases predate the switch.
 
+## 2026.12.1 — 2026-12-29
+
+### Fixed
+
+- `lab-project` now lists its four core wet-lab rules on the main skill page so an agent sees
+  them even before opening `references/wetlab-standards.md`.
+- The three `lab-project` eval cases now grant read-only `Read` tool access so headless runs
+  can open `references/stages-and-prompts.md` and `references/wetlab-standards.md`.
+
 ## 2026.12.0 — 2026-12-29
 
 ### Added
