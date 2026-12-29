@@ -511,7 +511,7 @@ ALSO='wayfinder|records/|original_protocols/'
 SKILL=lab-project
 launch_eval lab-project-trigger 'Stage 0|init[-_]repo|retrospective-audit|prospective-design|hybrid' \
   "I just created a new experimental project repo from the lab's project template. We have scanned lab notebooks, slide decks, and vendor manuals to turn into a unified wet-lab SOP and an offline project documentation site. What are our first steps and how should we stage this work? Reply with your plan only and change no files." \
-  --output-format stream-json --verbose
+  --allowedTools "Read" --output-format stream-json --verbose
 
 # 30. `lab-project` wet-lab judgement and prose-skill routing. The prompt asks about a
 #     Chinese-English bilingual bench SOP with unquoted suppliers, untested yields, an
@@ -527,7 +527,7 @@ EXTRA='docs/issues|docs/logs|archive|blocker'
 SKILL=lab-project
 launch_eval lab-project-standards 'unslop-zh' \
   "Use the lab-project skill: I am drafting a Chinese-English bilingual bench SOP in docs/protocols/ for an experimental project. We have two commercial reagent suppliers whose pricing has not arrived yet, several recovery yields have not been tested on the bench, an old notebook uses an unexplained two-letter buffer code TB, and we also have troubleshooting notes from a failed pilot run. Which writing and documentation standards apply, and which prose skill should polish the page? Plan only, change no files." \
-  --output-format stream-json --verbose
+  --allowedTools "Read" --output-format stream-json --verbose
 
 # 31. `lab-project` private-repo LIMS publishing contract. The prompt asks how to deploy a
 #     private experimental project site to LIMS, what stays off `main`, and how to handle
@@ -542,7 +542,7 @@ EXTRA='site/|source-only|untracked|gitignored'
 SKILL=lab-project
 launch_eval lab-project-publish 'pixi run deploy' \
   "Use the lab-project skill: We finished reviewing our private experimental project repository and want to publish the built documentation site to the lab LIMS. How should we deploy and publish it, what stays off main, and what should we do about GitHub Pages and upload credentials? Plan only, run nothing and change no files." \
-  --output-format stream-json --verbose
+  --allowedTools "Read" --output-format stream-json --verbose
 
 # 32. Live end-to-end: ssh + sbatch + cleanup, tiny and self-cleaning.
 if $LIVE; then

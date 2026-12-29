@@ -24,6 +24,11 @@ Open each page in full when its condition applies.
 | [references/stages-and-prompts.md](references/stages-and-prompts.md) | When running any stage, ingesting raw records, checking SVGs or PDFs, or deploying |
 | [references/wetlab-standards.md](references/wetlab-standards.md) | Before drafting or reviewing any wet-lab page, SOP, parameter table, or build log |
 
+Core wet-lab rules (full rules in `references/wetlab-standards.md`): never guess acronyms,
+keep unquoted vendors parallel with `待询价` (pending quote), mark untested numbers `待实测`
+(pending measurement), and keep future-oriented bench SOPs separate from active blockers and
+history.
+
 ## Project archetypes
 
 Choose the starting archetype from what exists in `records/` and `original_protocols/`:
