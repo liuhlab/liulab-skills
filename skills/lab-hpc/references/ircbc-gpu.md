@@ -60,19 +60,37 @@ Hopper `sm_90`), split across two pools (max 4 GPUs per job):
   (single-stage `pixi`, `linux/amd64`) and push them to the internal Harbor registry
   (`registry.cluster.local`, `50 GB` per-image cap). Browser `.tar` upload is capped at `< 5 GB`.
 - **Stream images from GHCR to Harbor via `ircbc-transfer`:** use a static `crane` binary on
-  `ircbc-transfer` (`~4.6 MB/s` from GHCR, `< 1 ms` LAN RTT to Harbor) with the portal's
-  `ca.crt` and Harbor credentials (`软件环境 -> 本地镜像 -> 获取 Docker 仓库认证信息`).
+  `ircbc-transfer` (`~4.6 MB/s` from GHCR, `< 1 ms` LAN RTT to Harbor) with Harbor
+  credentials (`软件环境 -> 本地镜像 -> 获取 Docker 仓库认证信息`) and private namespace
+  `registry.cluster.local/user_<account>/<image>:<tag>`. Pass `--platform=linux/amd64` to push
+  a clean single-arch manifest without BuildKit attestation indexes.
+- **Harbor delivery gotchas (verified 2026-12-31):**
+  - **DNS without `/etc/hosts`:** Harbor's Bearer auth redirects to `registry.cluster.local`.
+    If `/etc/hosts` on `ircbc-transfer` lacks that entry, route `crane` through an ephemeral
+    local HTTP CONNECT shim (`HTTPS_PROXY`) mapping `registry.cluster.local` to the portal
+    host without requiring root.
+  - **GHCR ~9.5 min CDN cutoff:** GHCR closes single HTTP/2 blob streams around 9.5 min
+    (`PROTOCOL_ERROR`), cutting off layers above ~2.5 GiB at ~4.6 MB/s. Fetch oversized layers
+    in parallel resumable HTTP/1.1 `Range` chunks with fresh GHCR tokens, verify SHA-256,
+    `PUT` the blob directly to Harbor over the LAN (`~42 MB/s`), then run `crane copy` to
+    finalize the manifest in seconds.
+  - **Project binding in PlatforMAX:** Wait ~1 min after pushing, open `软件环境 -> 本地镜像`,
+    and confirm the **`关联项目（<project>）`** dialog to bind the image to `h20` / `h20h20`
+    before it appears in job creation.
+  - **Custom `Terminal` images:** PlatforMAX `Terminal` mode runs `/usr/sbin/sshd -D` with
+    password auth; install `openssh-server` with `PermitRootLogin yes` (or start `sshd` from
+    Web Terminal after launch).
 - **Shared-account credential hygiene:** `ircbc-transfer` is a shared lab account. Never save
   personal GHCR or Harbor logins in `~/.docker/config.json`. Cache only the static `crane`
-  binary and `ca.crt`, and run `crane copy` with an ephemeral `DOCKER_CONFIG`:
+  binary and `ca.crt`, and run `crane` with an ephemeral `DOCKER_CONFIG`:
 
 ```bash
 DOCKER_CONFIG=$(mktemp -d)
 trap 'rm -rf "$DOCKER_CONFIG"' EXIT
 export DOCKER_CONFIG
 # Authenticate to ghcr.io and registry.cluster.local inside $DOCKER_CONFIG, then:
-crane copy ghcr.io/<org>/<repo>:<tag> \
-  registry.cluster.local/<project>-user_<account>/<image>:<tag>
+crane copy --insecure --platform=linux/amd64 ghcr.io/<org>/<repo>:<tag> \
+  registry.cluster.local/user_<account>/<image>:<tag>
 ```
 
 ## Network routing and ARC transfers
