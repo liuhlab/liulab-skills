@@ -4,14 +4,14 @@ The foundation skill. It loads before any ssh or Slurm work and hands the agent
 the lab's cluster map, the workflow, and the hard safety rules. The other cluster
 skills build on it.
 
-## The two clusters
+## The three clusters
 
-| | arc (chimera) | ircbc |
-| --- | --- | --- |
-| Hardware | GPU cluster, H100 nodes | CPU cluster |
-| Software | Recent OS; pixi runs natively | CentOS 7, so modern tools need Singularity containers |
-| Access | ssh alias `arc` or `chimera-login` | ssh alias `ircbc`, behind a VPN you start by hand |
-| Lab perks | Free `zhoulab_gpu_priority` partition, plus free preemptible tiers | Shared store of prebuilt container images |
+| | arc (chimera) | ircbc | IRCBC-GPU |
+| --- | --- | --- | --- |
+| Hardware | GPU cluster, H100 nodes | CPU cluster | 5x H20 GPU server (1-GPU and 4-GPU pools) |
+| Software | Recent OS; pixi runs natively | CentOS 7; modern tools need Singularity containers | Managed Docker containers via PlatforMAX and Harbor |
+| Access | ssh alias `arc` or `chimera-login` | ssh alias `ircbc`, behind a VPN you start by hand | Browser portal and dynamic ssh port, behind the same VPN |
+| Lab perks | Free `zhoulab_gpu_priority` partition, plus free preemptible tiers | Shared store of prebuilt container images | Shared `/opt/data/private` NVMe and built-in JupyterLab |
 
 Which cluster fits a task is your call. The agent asks, or reads the answer from
 your request. It never picks one in silence.

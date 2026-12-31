@@ -15,9 +15,10 @@ Repeatable procedure for `liulab-runtime` environments on ircbc as Singularity i
 with the user), and its `references/ircbc-hpc.md` for the facts underneath — network topology,
 `$LIU_LAB_PACKAGES` layout, proxy gotchas.
 
-**Scope: ircbc only.** Its compute nodes have no internet and all real work there runs inside
-SIFs. Do not apply these recipes to arc — arc runs the same `liulab-runtime` environments
-natively via pixi (see `lab-hpc`); reach for a SIF there only if the user explicitly asks.
+**Scope: CPU `ircbc` only.** Its compute nodes have no internet and all real work there runs
+inside SIFs. Do not apply these recipes to `arc` (runs `liulab-runtime` natively via pixi) or
+`IRCBC-GPU` (managed Docker images pushed to internal Harbor; see `lab-hpc`'s
+`references/ircbc-gpu.md`).
 
 ## Where each step runs
 

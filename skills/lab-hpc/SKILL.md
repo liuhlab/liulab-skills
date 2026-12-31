@@ -1,19 +1,26 @@
 ---
 name: lab-hpc
 description: >-
-  Lab HPC clusters (arc/chimera GPU, ircbc CPU) and remote compute on them. Use whenever a task
-  involves ssh to a lab server, Slurm jobs (sbatch, srun, squeue, salloc), compute or login nodes,
-  running code remotely, or moving files to a cluster. Read it BEFORE the first ssh of a session:
-  it decides where every command runs. Covers the zhoulab_gpu_priority partition, syncing code
-  local -> GitHub -> remote, host aliases, choosing a cluster, per-user config, and the rule that
-  work belongs on a compute node, never on the shared login node.
+  Lab HPC clusters (arc/chimera GPU, ircbc CPU, IRCBC-GPU 5x H20) and remote compute on them.
+  Use whenever a task involves ssh to a lab server, Slurm jobs (sbatch, srun, squeue, salloc),
+  compute or login nodes, running code remotely, or moving files to a cluster. Read it BEFORE
+  the first ssh of a session: it decides where every command runs. Covers the
+  zhoulab_gpu_priority partition, IRCBC-GPU PlatforMAX Docker containers, syncing code local ->
+  GitHub -> remote, host aliases, choosing a cluster, per-user config, and the rule that work
+  belongs on a compute node, never on the shared login node.
 ---
 
 # Lab HPC clusters & remote-compute workflow
 
-Detail is in `references/`: `*-hpc.md` for hosts, network and storage; `*-slurm.md` for
-partitions and submitting; `remote-processes.md` for processes, waits and the Mac shell;
-`browser-login.md` for a tool's browser login.
+Details live in `references/`: `*-hpc.md` (hosts, network, storage), `*-slurm.md` (partitions,
+submitting), `ircbc-gpu.md` (browser-portal H20 server), `remote-processes.md` (waits, Mac
+shell), and `browser-login.md`.
+
+| Cluster | Hardware & runtime | Access | Reference |
+| --- | --- | --- | --- |
+| `arc` (`chimera`) | Slurm GPU (H100), native pixi | `ssh arc` (no VPN) | `arc-hpc.md`, `arc-slurm.md` |
+| `ircbc` | Slurm CPU (CentOS 7.6), Singularity SIFs (`/share`) | `ssh ircbc` (aTrust VPN) | `ircbc-hpc.md`, `ircbc-slurm.md` |
+| `IRCBC-GPU` | PlatforMAX v5.1.0, 5x H20, managed Docker (`/opt/data/private`) | Browser portal + dynamic SSH (aTrust VPN) | `ircbc-gpu.md` |
 
 Before designing a large-data pipeline or starting a long data job, read and apply
 [`cluster-run`](../hq-mode/references/playbooks/cluster-run.md), including on a held node.

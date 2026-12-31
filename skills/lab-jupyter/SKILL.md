@@ -10,7 +10,7 @@ description: >-
 # Jupyter Lab on a compute node, tunnelled to the local browser
 
 Serve Jupyter from a compute node and open it at `http://localhost:<port>` locally. `<port>` defaults to `9990` unless `personal.md` says otherwise, and `lab-hpc`'s rules hold throughout.
-Which cluster is the user's call: ask or infer, never pick silently. One lifecycle — reuse, submit, token, tunnel, cleanup — serves both clusters; the commands below are arc's.
+Which cluster is the user's call: ask or infer, never pick silently. This lifecycle covers Slurm clusters (`arc` and CPU `ircbc`); `IRCBC-GPU` launches built-in JupyterLab directly from the PlatforMAX portal without an `ssh -L` tunnel (see `lab-hpc`'s `references/ircbc-gpu.md`). The commands below are arc's.
 
 | Parameter | arc (chimera) — partitions and cost in `lab-hpc`'s `references/arc-slurm.md` | ircbc — read `lab-hpc`'s `references/ircbc-hpc.md` and `references/ircbc-slurm.md` first |
 | --- | --- | --- |
