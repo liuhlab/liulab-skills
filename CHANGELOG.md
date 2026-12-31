@@ -5,6 +5,18 @@ and add an entry here in the same commit. Versioning is CalVer
 `YYYY.M.PATCH` (month unpadded; patch counts releases within the month) —
 adopted at `2026.7.0`; earlier `0.x` releases predate the switch.
 
+## 2026.12.3 — 2026-12-31
+
+### Added
+
+- `lab-hpc` now includes `references/ircbc-gpu.md` and a three-cluster routing table covering
+  `arc`, CPU `ircbc`, and `IRCBC-GPU` (PlatforMAX 5x H20 managed Docker pools, Harbor image
+  delivery via `ircbc-transfer`, cgroup limits, and ARC sync routing).
+- `lab-containers` and `lab-jupyter` now carry short scope pointers directing `IRCBC-GPU`
+  Docker and built-in JupyterLab workflows to `lab-hpc`.
+- `templates/personal.md` adds an optional alias-only `IRCBC-GPU` section with no raw IP
+  addresses or credentials.
+
 ## 2026.12.2 — 2026-12-29
 
 ### Changed
