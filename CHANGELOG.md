@@ -13,11 +13,12 @@ adopted at `2026.7.0`; earlier `0.x` releases predate the switch.
   repo's comment rules. In one lab PR, two ticket branches added a byte-count comment that
   broke the repo's rule against measurements in comments, and local review missed it.
 - `implement-spec` now reuses the main checkout's `.pixi/envs/default/bin` on `PATH` in a
-  Pixi editable-install repo when a ticket leaves `pyproject.toml` and `pixi.lock`
-  unchanged. Each ticket subagent sets `PYTHONPATH` to the worktree's `src` and `tests`
-  and checks the package's `__file__`, while `pixi run --locked check` runs when
-  dependencies change and on the integration branch. In one lab spec run, four short-lived
-  ticket worktrees each unpacked and deleted a full `.pixi/` tree.
+  Pixi editable-install repo when the worktree's `pyproject.toml` and `pixi.lock` match the
+  main checkout's installed environment. Each ticket subagent sets `PYTHONPATH` to the
+  worktree's `src` and `tests` and checks the package's `__file__`, while
+  `pixi run --locked check` runs when dependencies differ and on the integration branch. In
+  one lab spec run, four short-lived ticket worktrees each unpacked and deleted a full
+  `.pixi/` tree.
 
 ## 2026.12.3 — 2026-12-31
 
