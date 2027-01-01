@@ -59,6 +59,8 @@ When the diff touches analysis code (a script, notebook or pipeline stage), the 
 
 When the diff touches tests or a test limit, the Standards brief also carries [test-cost.lab.md](test-cost.lab.md), pasted in full; its first two items are hard violations.
 
+When a repo's standards files govern comments or docstrings, tell the Standards sub-agent to check every added comment line and docstring in the diff against those rules, such as bans on recording measurements, environment details, or history.
+
 ### 4. Spawn both sub-agents in parallel
 
 Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.

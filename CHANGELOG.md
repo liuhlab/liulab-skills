@@ -5,6 +5,20 @@ and add an entry here in the same commit. Versioning is CalVer
 `YYYY.M.PATCH` (month unpadded; patch counts releases within the month) —
 adopted at `2026.7.0`; earlier `0.x` releases predate the switch.
 
+## 2027.1.0 — 2027-01-01
+
+### Changed
+
+- `code-review` now tells the Standards reviewer to check added comments and docstrings
+  against the repo's comment rules. In one lab PR, two ticket branches added a byte-count
+  comment that broke the repo's rule against measurements in comments, and local review
+  missed it.
+- `implement-spec` now reuses the main checkout's `.pixi/envs/default/bin` on `PATH` in a
+  Pixi editable-install repo when a ticket leaves `pyproject.toml` and `pixi.lock`
+  unchanged. The ticket subagent sets `PYTHONPATH` to the worktree's `src` and `tests` and
+  checks the package's `__file__`. Full `pixi run --locked check` runs on the integration
+  branch instead of unpacking a fresh `.pixi/` tree in each short-lived worktree.
+
 ## 2026.12.3 — 2026-12-31
 
 ### Added

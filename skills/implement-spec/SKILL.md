@@ -29,6 +29,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - calls the Skill tool with `tdd` to build the ticket;
    - reads `lab-hpc` and `hq-mode`'s cluster-run playbook (`references/playbooks/cluster-run.md`) first, when its ticket touches a lab cluster;
    - runs one plain command per call, from the worktree root, and puts longer logic in a script file run as one command;
+   - in a Pixi editable-install repo, when its ticket leaves `pyproject.toml` and `pixi.lock` unchanged, runs its red-green loop with the main checkout's `.pixi/envs/default/bin` prepended to `PATH` and `PYTHONPATH` set to the worktree's `src` and `tests`, checks that the imported package's `__file__` resolves inside the worktree, and leaves `pixi run --locked check` for tickets that change dependencies and for the integration branch;
    - merges the integration branch tip into its own branch before reporting done
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
