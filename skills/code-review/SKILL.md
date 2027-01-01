@@ -59,8 +59,6 @@ When the diff touches analysis code (a script, notebook or pipeline stage), the 
 
 When the diff touches tests or a test limit, the Standards brief also carries [test-cost.lab.md](test-cost.lab.md), pasted in full; its first two items are hard violations.
 
-When a repo's standards files govern comments or docstrings, tell the Standards sub-agent to check every added comment line and docstring in the diff against those rules, such as bans on recording measurements, environment details, or history.
-
 ### 4. Spawn both sub-agents in parallel
 
 Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
@@ -70,6 +68,7 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- When the diff adds comment lines, add to the brief: scan every added comment line against any comment rules the standards-source files document.
 
 **Spec sub-agent prompt** should include:
 

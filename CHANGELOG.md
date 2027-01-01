@@ -9,15 +9,15 @@ adopted at `2026.7.0`; earlier `0.x` releases predate the switch.
 
 ### Changed
 
-- `code-review` now tells the Standards reviewer to check added comments and docstrings
-  against the repo's comment rules. In one lab PR, two ticket branches added a byte-count
-  comment that broke the repo's rule against measurements in comments, and local review
-  missed it.
+- `code-review` now tells the Standards reviewer to scan added comment lines against the
+  repo's comment rules. In one lab PR, two ticket branches added a byte-count comment that
+  broke the repo's rule against measurements in comments, and local review missed it.
 - `implement-spec` now reuses the main checkout's `.pixi/envs/default/bin` on `PATH` in a
   Pixi editable-install repo when a ticket leaves `pyproject.toml` and `pixi.lock`
-  unchanged. The ticket subagent sets `PYTHONPATH` to the worktree's `src` and `tests` and
-  checks the package's `__file__`. Full `pixi run --locked check` runs on the integration
-  branch instead of unpacking a fresh `.pixi/` tree in each short-lived worktree.
+  unchanged. Each ticket subagent sets `PYTHONPATH` to the worktree's `src` and `tests`
+  and checks the package's `__file__`, while `pixi run --locked check` runs when
+  dependencies change and on the integration branch. In one lab spec run, four short-lived
+  ticket worktrees each unpacked and deleted a full `.pixi/` tree.
 
 ## 2026.12.3 — 2026-12-31
 
