@@ -29,6 +29,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - calls the Skill tool with `tdd` to build the ticket;
    - reads `lab-hpc` and `hq-mode`'s cluster-run playbook (`references/playbooks/cluster-run.md`) first, when its ticket touches a lab cluster;
    - runs one plain command per call, from the worktree root, and puts longer logic in a script file run as one command;
+   - in a Pixi editable-install repo, runs `pixi run --locked check` in the worktree whenever `pyproject.toml` or `pixi.lock` differs from the main checkout's installed `.pixi/envs/default` environment; when both files match it, prepends the main checkout's `.pixi/envs/default/bin` to `PATH`, sets `PYTHONPATH` to the worktree's `src` and `tests`, and checks the imported package's `__file__` for its red-green loop;
    - merges the integration branch tip into its own branch before reporting done
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
@@ -37,6 +38,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single **implementer subagent**.
+   In a Pixi repo, run `pixi run --locked check` on the integration branch before step 8.
 
 8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
    Either way, close each ticket as its work lands on the integration branch in step 5; the final pull request merge can wait.
